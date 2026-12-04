@@ -32,7 +32,7 @@ hệ thống → ngành → công ty. Radar tải cấu hình đó mỗi lần c
 
 ## Cài đặt (Windows, macOS, Linux)
 
-Cần Python 3.11 trở lên.
+Cần Python 3.10 trở lên.
 
 ```bash
 git clone https://github.com/fxtiennguyen92/lct-marketing-radar.git

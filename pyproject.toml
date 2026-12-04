@@ -6,13 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "lct-marketing-radar"
 version = "0.1.0"
 description = "Thu thập trend, xử lý và gợi ý nội dung bằng AI cho module Radar của lct-marketing"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.27",
     "python-dotenv>=1.0",
     "PyYAML>=6.0",
     "feedparser>=6.0",
     "playwright>=1.45",
+    # Windows không có sẵn dữ liệu múi giờ (Asia/Ho_Chi_Minh) cho zoneinfo
+    "tzdata; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
