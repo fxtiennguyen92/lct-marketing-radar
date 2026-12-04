@@ -1,0 +1,58 @@
+# Sao chép thành config.yaml rồi sửa. Mọi mục đều có mặc định; chỉ ghi những gì muốn đổi.
+
+# Giờ chạy tự động (giờ Việt Nam) khi chạy `radar daemon`
+schedule: ["06:30", "18:30"]
+
+# Bao lâu hỏi web có lệnh mới (giây)
+listen_interval: 60
+
+# Từ ngày này của tháng, radar lập kế hoạch cho tháng sau
+plan_day: 25
+
+# Số trend AI chấm cho mỗi công ty / số trend tạo ý tưởng / số ý tưởng mỗi trend / điểm tối thiểu để tạo ý tưởng
+ai_trends_per_company: 15
+ideas_trends_per_company: 3
+ideas_per_trend: 2
+idea_min_score: 0.55
+
+ai:
+  # Giá USD cho 1 triệu token, để nhật ký AI có chi phí. Kiểm tra giá hiện hành của Anthropic rồi điền.
+  prices:
+    # claude-haiku-5-5: {input: 1.0, output: 5.0}
+    # claude-sonnet-5-5: {input: 3.0, output: 15.0}
+
+proxies:
+  vn: ""   # http://user:pass@host:port — hoặc đặt RADAR_PROXY_VN trong .env
+
+collectors:
+  creative_center:
+    enabled: true
+    country: VN
+    periods: [7, 30]
+    kinds: [hashtag, song, creator, video, top_ad, keyword]
+    max_pages: 3
+  ad_library:
+    enabled: true
+    max_ads_per_query: 60
+  google_trends:
+    enabled: true
+    timeframe: today 3-m
+    max_keywords: 60
+    sleep_seconds: 4      # tăng lên nếu hay bị Google chặn (429)
+  youtube:
+    enabled: true
+    max_keywords: 15      # mỗi từ khoá tốn 100/10.000 đơn vị hạn mức mỗi ngày
+  autocomplete:
+    enabled: true
+    engines: [google, youtube]
+    expand: false         # true: thêm "từ khoá + a/b/c…" để thấy nhiều gợi ý hơn
+  news:
+    enabled: true
+    max_age_days: 3
+  # Cần IP Việt Nam
+  tiktok_hashtag:
+    enabled: false
+    proxy: vn             # đặt null để thử chạy không proxy
+  shopee:
+    enabled: false
+    proxy: vn
