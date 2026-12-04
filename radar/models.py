@@ -31,6 +31,7 @@ class RawItem:
             "kind": self.kind,
             "external_key": self.external_key[:191],
             "collected_at": self.collected_at.isoformat(),
+            "collected_date": self.collected_date,
             "industry_slug": self.industry_slug,
             "company_id": self.company_id,
             "title": (self.title or "")[:500] or None,

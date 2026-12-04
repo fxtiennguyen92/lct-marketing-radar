@@ -118,8 +118,8 @@ class CreativeCenterCollector(Collector):
             for kind in kinds:
                 captured = capture_json(page, lambda u: "creative_radar_api" in u)
                 try:
-                    page.goto(with_params(pages[kind], countryCode=country, period=periods[0]), wait_until="networkidle", timeout=60000)
-                    page.wait_for_timeout(2500)
+                    page.goto(with_params(pages[kind], countryCode=country, period=periods[0]), wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(int(self.opts.get("wait_ms", 7000)))
                 except Exception as e:  # noqa: BLE001
                     captured.stop()
                     errors.append(f"{kind}: không mở được trang ({e.__class__.__name__})")
